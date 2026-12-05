@@ -231,6 +231,23 @@
         <span class="saved-msg" id="savedMsg">✓ تم الحفظ — ظهرت على الموقع فورًا</span>
       </div>
     </form>
+
+    <!-- ===== تغيير باسورد الأدمن ===== -->
+    <div style="margin:6px 22px 22px;padding-top:20px;border-top:1px dashed var(--line)">
+      <h3 style="font-size:15px;margin-bottom:4px">🔐 تغيير باسورد الأدمن</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">اكتب الباسورد الحالي، ثم الباسورد الجديد (6 حروف على الأقل).</p>
+      <form onsubmit="changePassword(event)">
+        <div class="row3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+          <div class="field" style="margin:0"><label>الباسورد الحالي</label>
+            <input class="input" id="pwOld" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+          <div class="field" style="margin:0"><label>الباسورد الجديد</label>
+            <input class="input" id="pwNew" type="password" placeholder="6 حروف على الأقل" autocomplete="new-password"></div>
+          <div class="field" style="margin:0;display:flex;align-items:end">
+            <button class="btn btn-dark" type="submit" style="width:100%">تغيير الباسورد</button></div>
+        </div>
+        <p id="pwMsg" style="font-size:12.5px;font-weight:700;margin-top:10px"></p>
+      </form>
+    </div>
   </div>
 
   <!-- SUBS -->
@@ -551,6 +568,35 @@
       if(patch.admin_name) $('adminNameLabel').textContent = patch.admin_name;
     }else{
       toast('❌ فشل الحفظ — تأكد من صلاحيات admin_settings');
+    }
+  }
+
+  /* ---------- CHANGE PASSWORD ---------- */
+  async function changePassword(e){
+    e.preventDefault();
+    var msg = $('pwMsg');
+    msg.textContent = '';
+    var oldPw = $('pwOld').value;
+    var newPw = $('pwNew').value;
+
+    if(!newPw || newPw.length < 6){ msg.style.color='#9c4633'; msg.textContent='⚠️ الباسورد الجديد لازم 6 حروف على الأقل'; return; }
+    if(oldPw === newPw){ msg.style.color='#9c4633'; msg.textContent='⚠️ الجديد مش لازم يكون نفسه القديم'; return; }
+
+    if(!window.TirazDB || !TirazDB.enabled()){
+      msg.style.color='#8a6116'; msg.textContent='⚠️ لازم الموقع يكون منشور ومتصل بـ Supabase الأول (مش في المعاينة).';
+      return;
+    }
+
+    var r = await TirazDB.changeAdminPassword(oldPw, newPw);
+    if(r.ok){
+      TirazDB.setToken(newPw);
+      $('pwOld').value=''; $('pwNew').value='';
+      msg.style.color='#1d5c3d';
+      msg.textContent='✓ تم تغيير الباسورد بنجاح — استخدمه من المرة الجاية';
+    }else if(r.error === 'network'){
+      msg.style.color='#9c4633'; msg.textContent='❌ تعذر الاتصال بـ Supabase';
+    }else{
+      msg.style.color='#9c4633'; msg.textContent='❌ الباسورد الحالي غلط';
     }
   }
 

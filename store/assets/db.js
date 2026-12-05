@@ -72,6 +72,22 @@ window.TirazDB = (function(){
       }catch(e){ return { ok:false, error:'network', detail:String(e) }; }
     },
 
+    /* ---------- تغيير باسورد الأدمن ---------- */
+    async changeAdminPassword(oldTok, newTok){
+      if(!enabled()) return { ok:false, reason:'not_configured' };
+      try{
+        var c = cfg();
+        var res = await fetch(c.SUPABASE_URL + '/rest/v1/rpc/' + tbl('set_admin_token'), {
+          method:'POST',
+          headers:{ apikey:c.SUPABASE_ANON_KEY, Authorization:'Bearer '+c.SUPABASE_ANON_KEY, 'Content-Type':'application/json' },
+          body: JSON.stringify({ old_tok: oldTok, new_tok: newTok })
+        });
+        if(!res.ok) return { ok:false, status:res.status };
+        var v = await res.json();
+        return { ok: !!v };
+      }catch(e){ return { ok:false, error:'network' }; }
+    },
+
     /* ---------- PUBLIC (يستخدمها المتجر) ---------- */
     async getSettings(){
       var r = await req('GET', tbl('site_settings') + '?id=eq.1&limit=1');

@@ -245,3 +245,25 @@ on conflict (slug) do nothing;
 -- غيّرها من لوحة التحكم أو:
 -- update public.tiraz_admin_settings set read_token='كلمتك' where id=1;
 -- ============================================================
+
+-- ============================================================
+-- تغيير باسورد الأدمن من داخل اللوحة (بدون كود)
+-- ============================================================
+create or replace function public.tiraz_set_admin_token(old_tok text, new_tok text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new_tok is null or length(trim(new_tok)) < 6 then
+    return false;
+  end if;
+  if not exists (select 1 from public.tiraz_admin_settings where id = 1 and read_token = old_tok) then
+    return false;
+  end if;
+  update public.tiraz_admin_settings set read_token = trim(new_tok) where id = 1;
+  return true;
+end;
+$$;
+grant execute on function public.tiraz_set_admin_token(text, text) to anon;
