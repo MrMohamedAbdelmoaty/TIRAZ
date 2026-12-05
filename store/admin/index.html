@@ -89,8 +89,39 @@
   .setup-box h3{font-size:15px;margin-bottom:6px}
   .setup-box p{font-size:12.5px;color:var(--muted)}
   .setup-box code{background:var(--cream-2);padding:2px 8px;border-radius:6px;font-size:11.5px;direction:ltr;display:inline-block}
-  .toast2{position:fixed;bottom:24px;right:24px;background:var(--emerald);color:var(--cream);padding:13px 20px;border-radius:14px;font-size:13px;font-weight:600;z-index:300;opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none}
-  .toast2.on{opacity:1;transform:translateY(0)}
+  /* ===== نظام الإشعارات ===== */
+  .notif-stack{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:500;display:flex;flex-direction:column;gap:10px;width:min(440px,92vw);pointer-events:none}
+  .notif{
+    display:flex;align-items:flex-start;gap:12px;
+    background:#fffdf8;border:1.5px solid #e4dbc9;border-radius:16px;
+    padding:14px 16px;box-shadow:0 18px 44px -14px rgba(15,61,46,.45);
+    opacity:0;transform:translateY(-14px) scale(.97);transition:.28s cubic-bezier(.2,.8,.2,1);
+    pointer-events:auto;
+  }
+  .notif.on{opacity:1;transform:translateY(0) scale(1)}
+  .notif .ico{
+    width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    font-size:15px;font-weight:900;
+  }
+  .notif .txt{flex:1;font-size:13.5px;font-weight:700;line-height:1.55;color:#1e211d}
+  .notif .sub{display:block;font-size:11.5px;font-weight:500;color:#6b6f66;margin-top:2px}
+  .notif.success{border-color:#bcdccb;background:#f4fbf7}
+  .notif.success .ico{background:#d9efe2;color:#1d5c3d}
+  .notif.error{border-color:#ecc9c1;background:#fdf5f3}
+  .notif.error .ico{background:#f8ddd6;color:#9c4633}
+  .notif.info{border-color:#d9c99f;background:#fffbf2}
+  .notif.info .ico{background:#f7ecd2;color:#8a6116}
+  .notif .x{background:none;border:none;font-size:16px;color:#9a9e95;cursor:pointer;padding:0 2px;line-height:1}
+
+  /* زر أثناء الحفظ */
+  .btn[disabled]{opacity:.65;cursor:not-allowed;transform:none!important}
+  .btn .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,.18);border-top-color:currentColor;border-radius:50%;animation:sp .7s linear infinite;margin-inline-end:7px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* شارة "محفوظ" بجانب الحقل */
+  .saved-msg{display:none;color:#1d5c3d;font-size:12.5px;font-weight:800}
+  .saved-msg.on{display:inline-flex;align-items:center;gap:6px;animation:pop .35s ease}
+  @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
@@ -113,7 +144,10 @@
     <button class="btn btn-gold" type="submit" style="width:100%">دخول</button>
     <button type="button" class="chip-btn" onclick="previewLogin()" style="width:100%;margin-top:10px">👁️ معاينة محلية (بدون سيرفر)</button>
     <div class="err" id="loginErr">❌ كلمة السر غير صحيحة.</div>
-    <p class="small-note" style="margin-top:16px">الحماية عبر جدول admin_settings في Supabase (RLS + دالة check_admin)</p>
+    <p class="small-note" style="margin-top:14px">
+      <a href="#" onclick="forgotPw(event)" style="color:#0f3d2e;font-weight:800">نسيت الباسورد؟</a>
+    </p>
+    <p class="small-note" style="margin-top:6px">الحماية عبر جدول tiraz_admin_settings في Supabase</p>
   </form>
 </div>
 
@@ -177,9 +211,9 @@
     </div>
     <table>
       <thead><tr>
-        <th>المنتج</th><th>الفئة</th><th>السعر الأساسي</th><th>B2B</th><th>الكمية الأدنى</th><th>الحالة</th><th>الترتيب</th><th></th>
+        <th>الصورة</th><th>المنتج</th><th>الفئة</th><th>السعر الأساسي</th><th>B2B</th><th>الكمية الأدنى</th><th>الحالة</th><th>الترتيب</th><th></th>
       </tr></thead>
-      <tbody id="productsBody"><tr><td colspan="8"><div class="empty-state">جارٍ التحميل…</div></td></tr></tbody>
+      <tbody id="productsBody"><tr><td colspan="9"><div class="empty-state">جارٍ التحميل…</div></td></tr></tbody>
     </table>
   </div>
 
@@ -268,6 +302,10 @@
     <div class="field"><label>الاسم عربي</label><input class="input" id="p_name_ar" placeholder="سجادة صلاة مطرزة"></div>
     <div class="field"><label>الاسم إنجليزي</label><input class="input" id="p_name_en" placeholder="Embroidered prayer rug" dir="ltr"></div>
     <div class="field"><label>الوصف عربي</label><textarea class="input" id="p_desc_ar" style="min-height:70px"></textarea></div>
+    <div class="field"><label>رابط صورة المنتج <span style="color:var(--muted);font-weight:400">(مثال: assets/products/prayer-rug.jpg)</span></label>
+      <input class="input" id="p_image_url" placeholder="assets/products/اسم-المنتج.jpg" dir="ltr">
+      <img id="p_image_preview" alt="" style="display:none;margin-top:8px;width:100%;max-width:180px;border-radius:12px;border:1px solid var(--line)">
+    </div>
     <div class="row3">
       <div class="field"><label>السعر (ر.س)</label><input class="input" id="p_price" type="number" step="0.01" placeholder="149"></div>
       <div class="field"><label>الفئة</label><input class="input" id="p_category" placeholder="rug" dir="ltr"></div>
@@ -285,7 +323,6 @@
   </form>
 </div>
 
-<div class="toast2" id="toast2"></div>
 
 <script src="../assets/config.js"></script>
 <script src="../assets/db.js"></script>
@@ -298,11 +335,66 @@
   function fmt(n){ return (Number(n)||0).toLocaleString('ar-EG') + ' ر.س'; }
   function dateStr(d){ return new Date(d).toLocaleDateString('ar-EG', { day:'numeric', month:'short', year:'numeric' }); }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  var toastTimer;
-  function toast(msg){
-    var t=$('toast2'); t.textContent=msg; t.classList.add('on');
-    clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  /* ================= NOTIFICATIONS ================= */
+  function notifStack(){
+    var st = document.getElementById('notifStack');
+    if(!st){
+      st = document.createElement('div');
+      st.id = 'notifStack';
+      st.className = 'notif-stack';
+      document.body.appendChild(st);
+    }
+    return st;
   }
+
+  /**
+   * notify(type, title, subtitle)
+   * type: 'success' | 'error' | 'info'
+   */
+  function notify(type, title, subtitle){
+    var map = { success:['✓',''], error:['✕',''], info:['!',''] };
+    var st = notifStack();
+    var el = document.createElement('div');
+    el.className = 'notif ' + (type||'info');
+    el.innerHTML =
+      '<span class="ico">' + (map[type] ? map[type][0] : '!') + '</span>' +
+      '<span class="txt">' + title + (subtitle ? '<span class="sub">' + subtitle + '</span>' : '') + '</span>' +
+      '<button class="x" aria-label="إغلاق">✕</button>';
+    st.appendChild(el);
+    requestAnimationFrame(function(){ el.classList.add('on'); });
+
+    var timer = setTimeout(close, type === 'error' ? 7000 : 4200);
+    function close(){
+      clearTimeout(timer);
+      el.classList.remove('on');
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 300);
+    }
+    el.querySelector('.x').onclick = close;
+    return close;
+  }
+
+  /* نجاح */
+  function ok(title, sub){ return notify('success', title || '✓ تم الحفظ بنجاح', sub); }
+  /* فشل */
+  function fail(title, sub){ return notify('error', title || '✕ فشل الحفظ', sub); }
+  /* معلومة */
+  function info(title, sub){ return notify('info', title, sub); }
+
+  /* حالة زر أثناء العملية */
+  function busy(btn, on, labelWhenBusy){
+    if(!btn) return;
+    if(on){
+      btn.dataset._label = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span>' + (labelWhenBusy || 'جارٍ الحفظ…');
+    }else{
+      btn.disabled = false;
+      if(btn.dataset._label) btn.innerHTML = btn.dataset._label;
+    }
+  }
+
+  /* توست قديم للتوافق */
+  function toast(msg){ ok(msg); }
   function pillStatus(s){
     var m={ new:['جديد','p-new'], confirmed:['مؤكد','p-ok'], design_approved:['التصميم معتمد','p-ok'],
             in_production:['في التنفيذ','p-ship'], shipped:['تم الشحن','p-ship'], delivered:['تم التسليم','p-ok'],
@@ -331,7 +423,12 @@
     var r = await TirazDB.checkAdmin(tok);
     $('tokInput').disabled = false;
 
-    if(r.ok){ TirazDB.setToken(tok); showApp(); return; }
+    if(r.ok){
+      TirazDB.setToken(tok);
+      showApp();
+      ok('✓ تم الدخول بنجاح', 'مرحبًا محمد عبدالمعطى — اللوحة تحت أمرك');
+      return;
+    }
 
     /* ---- تشخيص واضح: نسيب المستخدم يفهم إيه اللي حصل بالظبط ---- */
     var reason = '';
@@ -344,6 +441,15 @@
     }
     errEl.innerHTML = reason;
     errEl.style.display = 'block';
+  }
+
+  function forgotPw(e){
+    e.preventDefault();
+    var box = $('loginErr');
+    box.innerHTML = '🔑 <b>إعادة تعيين الباسورد</b> تتم من قاعدة البيانات (مرة واحدة فقط):<br>' +
+      '<span style="direction:ltr;display:inline-block;margin-top:8px;background:#0f1a15;color:#c8e6d5;padding:8px 12px;border-radius:8px;font-size:11.5px;font-family:monospace">update public.tiraz_admin_settings<br>set read_token = \'باسوردك-الجديد\' where id = 1;</span><br>' +
+      '<span style="font-size:11.5px;color:#6b6f66;display:block;margin-top:8px">افتح → Supabase → SQL Editor → الصق الأمر → Run</span>';
+    box.style.display = 'block';
   }
 
   /* دخول معاينة محلي (بدون Supabase) — لعرض الواجهة فقط */
@@ -418,15 +524,16 @@
     }).join('');
   }
   async function changeOrderStatus(id, status){
+    var names = {new:'جديد',confirmed:'مؤكد',design_approved:'التصميم معتمد',in_production:'في التنفيذ',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي'};
     var r = await TirazDB.adminUpdate('orders', id, { status: status });
-    toast(r.ok ? '✓ تم تحديث حالة الطلب' : '❌ فشل التحديث');
-    loadOrders();
+    if(r.ok){ ok('✓ تم تحديث حالة الطلب', 'الحالة الجديدة: ' + (names[status]||status)); loadOrders(); }
+    else { fail('فشل تحديث الحالة', 'كود الخطأ: ' + (r.status || 'غير معروف')); }
   }
   async function deleteOrder(id){
     if(!confirm('متأكد من حذف الطلب نهائيًا؟')) return;
     var r = await TirazDB.adminDelete('orders', id);
-    toast(r.ok ? '✓ تم حذف الطلب' : '❌ فشل الحذف');
-    loadOrders();
+    if(r.ok){ ok('✓ تم حذف الطلب'); loadOrders(); }
+    else { fail('فشل حذف الطلب', 'كود الخطأ: ' + (r.status || 'غير معروف')); }
   }
 
   /* ---------- PRODUCTS ---------- */
@@ -439,6 +546,9 @@
     if(!PRODUCTS.length){ tb.innerHTML='<tr><td colspan="8"><div class="empty-state">لا منتجات — اضغط "إضافة منتج"</div></td></tr>'; return; }
     tb.innerHTML = PRODUCTS.map(function(p){
       return '<tr>'+
+        '<td>'+(p.image_url
+            ? '<img src="../'+esc(p.image_url)+'" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--line)">'
+            : '<span style="display:grid;place-items:center;width:52px;height:52px;border-radius:10px;background:var(--cream-2);font-size:18px">🧵</span>')+'</td>'+
         '<td><b>'+esc(p.name_ar)+'</b><span class="sub" dir="ltr">'+esc(p.slug||'')+'</span></td>'+
         '<td>'+esc(p.category||'—')+'</td>'+
         '<td class="money">'+fmt(p.base_price)+'</td>'+
@@ -462,15 +572,27 @@
       $('p_id').value=p.id; $('p_slug').value=p.slug||''; $('p_name_ar').value=p.name_ar||'';
       $('p_name_en').value=p.name_en||''; $('p_desc_ar').value=p.description_ar||'';
       $('p_price').value=p.base_price||0; $('p_category').value=p.category||'';
+      $('p_image_url').value=p.image_url||''; previewImage(p.image_url);
       $('p_minqty').value=p.min_qty||1; $('p_sort').value=p.sort_order||0;
       $('p_b2b').checked=!!p.is_b2b; $('p_active').checked=!!p.is_active;
     }else{
       $('prodModalTitle').textContent='إضافة منتج';
       ['p_id','p_slug','p_name_ar','p_name_en','p_desc_ar','p_category'].forEach(function(x){ $(x).value=''; });
       $('p_price').value=''; $('p_minqty').value=1; $('p_sort').value=0;
+      $('p_image_url').value=''; previewImage('');
       $('p_b2b').checked=false; $('p_active').checked=true;
     }
   }
+  function previewImage(url){
+    var img = $('p_image_preview');
+    if(!img) return;
+    if(url){ img.src = '../' + url.replace(/^(\.\.\/)+/, ''); img.style.display = 'block'; }
+    else { img.style.display = 'none'; }
+  }
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.id === 'p_image_url') previewImage(e.target.value.trim());
+  });
+
   function closeProductModal(){ $('prodModal').classList.remove('on'); }
   async function saveProduct(e){
     e.preventDefault();
@@ -482,21 +604,36 @@
       description_ar: $('p_desc_ar').value.trim() || null,
       base_price: Number($('p_price').value) || 0,
       category: $('p_category').value.trim() || 'general',
+      image_url: $('p_image_url').value.trim() || null,
       min_qty: Number($('p_minqty').value) || 1,
       sort_order: Number($('p_sort').value) || 0,
       is_b2b: $('p_b2b').checked,
       is_active: $('p_active').checked
     };
     if(!row.slug || !row.name_ar){ toast('⚠️ الـSlug والاسم العربي مطلوبان'); return; }
+    var btn = e.target.querySelector('button[type="submit"]');
+    if(!window.TirazDB || !TirazDB.enabled()){
+      return fail('مفيش اتصال بـ Supabase', 'افتح الموقع بعد النشر عشان المنتج يتحفظ');
+    }
+    busy(btn, true, 'جارٍ الحفظ…');
     var r = id ? await TirazDB.adminUpdate('products', id, row) : await TirazDB.adminInsert('products', row);
-    if(r.ok){ toast('✓ تم حفظ المنتج'); closeProductModal(); loadProducts(); }
-    else { toast('❌ فشل الحفظ — تأكد من الصلاحيات'); }
+    busy(btn, false);
+    if(r.ok){
+      closeProductModal();
+      ok(id ? '✓ تم تعديل المنتج بنجاح' : '✓ تم إضافة المنتج بنجاح', row.name_ar + ' — ' + row.base_price + ' ر.س');
+      loadProducts();
+    }else if(r.status === 23505 || (r.error && String(r.error).indexOf('duplicate') > -1)){
+      fail('الـSlug مستخدم بالفعل', 'غيّر المعرّف (slug) لحاجة تانية');
+    }else{
+      fail('فشل حفظ المنتج', 'كود الخطأ: ' + (r.status || r.error || 'غير معروف'));
+    }
   }
   async function deleteProduct(id){
-    if(!confirm('حذف المنتج نهائيًا؟')) return;
+    var p = PRODUCTS.filter(function(x){ return x.id===id; })[0];
+    if(!confirm('حذف المنتج "' + (p ? p.name_ar : '') + '" نهائيًا؟')) return;
     var r = await TirazDB.adminDelete('products', id);
-    toast(r.ok ? '✓ تم حذف المنتج' : '❌ فشل الحذف');
-    loadProducts();
+    if(r.ok){ ok('✓ تم حذف المنتج', p ? p.name_ar : ''); loadProducts(); }
+    else { fail('فشل حذف المنتج', 'كود الخطأ: ' + (r.status || 'غير معروف')); }
   }
 
   /* ---------- QUOTES ---------- */
@@ -523,14 +660,16 @@
     }).join('');
   }
   async function changeQuoteStatus(id, status){
+    var names = {new:'جديد',contacted:'تم التواصل',won:'تم الاتفاق',lost:'خسارة'};
     var r = await TirazDB.adminUpdate('quotes', id, { status: status });
-    toast(r.ok ? '✓ تم التحديث' : '❌ فشل');
+    if(r.ok){ ok('✓ تم تحديث حالة العرض', 'الحالة الجديدة: ' + (names[status]||status)); }
+    else { fail('فشل تحديث الحالة', 'كود الخطأ: ' + (r.status || 'غير معروف')); }
   }
   async function deleteQuote(id){
-    if(!confirm('حذف العرض؟')) return;
+    if(!confirm('حذف عرض السعر نهائيًا؟')) return;
     var r = await TirazDB.adminDelete('quotes', id);
-    toast(r.ok ? '✓ تم الحذف' : '❌ فشل');
-    loadQuotes();
+    if(r.ok){ ok('✓ تم حذف عرض السعر'); loadQuotes(); }
+    else { fail('فشل حذف العرض', 'كود الخطأ: ' + (r.status || 'غير معروف')); }
   }
 
   /* ---------- SETTINGS ---------- */
@@ -550,6 +689,19 @@
   }
   async function saveSettings(e){
     e.preventDefault();
+    var btn = e.target.querySelector('button[type="submit"]');
+    var msg = $('savedMsg');
+
+    /* --- تحقق سريع قبل الإرسال --- */
+    var wa = ($('s_whatsapp').value || '').trim();
+    if(wa && !/^[0-9]{9,15}$/.test(wa.replace(/[^0-9]/g,''))){
+      return fail('رقم الواتساب مش صحيح', 'اكتبه بالصيغة الدولية بدون + مثل 966501234567');
+    }
+    var em = ($('s_email').value || '').trim();
+    if(em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){
+      return fail('البريد الإلكتروني مش صحيح', 'مثال: hello@tiraz.sa');
+    }
+
     var patch={};
     SETTING_KEYS.forEach(function(k){
       var el=$('s_'+k); if(!el) return;
@@ -559,15 +711,27 @@
     ['shipping_makkah','shipping_west','shipping_ksa','free_above'].forEach(function(k){
       if(patch[k]!=null) patch[k]=Number(patch[k])||0;
     });
+
+    if(!window.TirazDB || !TirazDB.enabled()){
+      return fail('مفيش اتصال بـ Supabase', 'افتح الموقع بعد النشر عشان التعديلات تتحفظ فعليًا');
+    }
+
+    busy(btn, true, 'جارٍ الحفظ…');
     var r = await TirazDB.adminUpdateSettings(patch);
+    busy(btn, false);
+
     if(r.ok){
-      $('savedMsg').style.display='inline';
-      setTimeout(function(){ $('savedMsg').style.display='none'; }, 3500);
-      toast('✓ تم حفظ الإعدادات — المتجر هيعرضها فورًا');
+      if(msg){ msg.classList.add('on'); setTimeout(function(){ msg.classList.remove('on'); }, 4000); }
+      var changed = Object.keys(patch).filter(function(k){ return patch[k] != null; }).length;
+      ok('✓ تم حفظ الإعدادات بنجاح', changed + ' إعداد اتحدّث — المتجر هيعرضهم فورًا');
       if(patch.brand_name_ar) $('brandLabel').textContent = patch.brand_name_ar;
       if(patch.admin_name) $('adminNameLabel').textContent = patch.admin_name;
+    }else if(r.error === 'network'){
+      fail('تعذر الاتصال بـ Supabase', 'اتأكد من الإنترنت وجرّب تاني');
+    }else if(r.status === 401 || r.status === 403){
+      fail('مش مسموح — الباسورد انتهى', 'اخرج وادخل تاني بالباسورد الجديد');
     }else{
-      toast('❌ فشل الحفظ — تأكد من صلاحيات admin_settings');
+      fail('فشل حفظ الإعدادات', 'كود الخطأ: ' + (r.status || r.error || 'غير معروف'));
     }
   }
 
@@ -587,16 +751,22 @@
       return;
     }
 
+    var btn = e.target.querySelector('button[type="submit"]');
+    busy(btn, true, 'جارٍ التغيير…');
     var r = await TirazDB.changeAdminPassword(oldPw, newPw);
+    busy(btn, false);
     if(r.ok){
       TirazDB.setToken(newPw);
       $('pwOld').value=''; $('pwNew').value='';
       msg.style.color='#1d5c3d';
-      msg.textContent='✓ تم تغيير الباسورد بنجاح — استخدمه من المرة الجاية';
+      msg.textContent='✓ تم التغيير';
+      ok('✓ تم تغيير الباسورد بنجاح', 'استخدم الباسورد الجديد من المرة الجاية');
     }else if(r.error === 'network'){
-      msg.style.color='#9c4633'; msg.textContent='❌ تعذر الاتصال بـ Supabase';
+      msg.style.color='#9c4633'; msg.textContent='❌ اتصال';
+      fail('تعذر الاتصال بـ Supabase', 'اتأكد من الإنترنت وجرّب تاني');
     }else{
-      msg.style.color='#9c4633'; msg.textContent='❌ الباسورد الحالي غلط';
+      msg.style.color='#9c4633'; msg.textContent='❌ غلط';
+      fail('الباسورد الحالي غلط', 'اتأكد من كتابته صح — الحروف الكبيرة والصغيرة والسيمبولز');
     }
   }
 
@@ -637,10 +807,40 @@
     });
   }
 
-  /* ---------- BOOT ---------- */
-  document.addEventListener('DOMContentLoaded', function(){
-    if(TirazDB.token()){ showApp(); }
-  });
+  /* ---------- BOOT: تحقق من التوكن قبل فتح اللوحة ---------- */
+  async function boot(){
+    var tok = (window.TirazDB && TirazDB.token && TirazDB.token()) || '';
+    if(!tok) return;   /* مفيش توكن — خليه في صفحة الدخول */
+
+    /* لو Supabase مش مربوط أو احنا في معاينة، افتح في وضع المعاينة */
+    if(!window.TirazDB.enabled()){
+      showApp(); return;
+    }
+
+    /* تحقق فعلي: لو الباسورد اتغير، التوكن القديم بيموت */
+    try{
+      var r = await TirazDB.checkAdmin(tok);
+      if(r.ok){
+        showApp();
+      }else if(r.error === 'network' || r.status === 0){
+        /* مشكلة إنترنت — نسيب المستخدم يوصل للوحة بس نحذّره */
+        showApp();
+        var b = $('connBadge');
+        if(b){ b.className='conn-badge off'; b.textContent='⚠️ تعذر الاتصال — بيانات مش محدّثة'; }
+      }else{
+        /* التوكن مرفوض = الباسورد اتغير */
+        TirazDB.clearToken();
+        var err = $('loginErr');
+        if(err){
+          err.innerHTML = '🔑 الباسورد اتغير — <b>ادخل بالباسورد الجديد</b>.<br>لو نسيتة، قول لمحمد يرجّعه من قاعدة البيانات.';
+          err.style.display = 'block';
+        }
+      }
+    }catch(e){
+      showApp();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', boot);
 </script>
 </body>
 </html>
