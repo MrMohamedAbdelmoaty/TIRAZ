@@ -58,7 +58,7 @@ window.TirazDB = (function(){
 
     /* ---------- AUTH ---------- */
     async checkAdmin(tok){
-      if(!enabled()) return { ok:false };
+      if(!enabled()) return { ok:false, reason:'not_configured' };
       try{
         var c = cfg();
         var res = await fetch(c.SUPABASE_URL + '/rest/v1/rpc/' + tbl('check_admin'), {
@@ -68,8 +68,8 @@ window.TirazDB = (function(){
         });
         if(!res.ok) return { ok:false, status:res.status };
         var v = await res.json();
-        return { ok: !!v };
-      }catch(e){ return { ok:false, error:String(e) }; }
+        return { ok: !!v, checked:true };
+      }catch(e){ return { ok:false, error:'network', detail:String(e) }; }
     },
 
     /* ---------- PUBLIC (يستخدمها المتجر) ---------- */

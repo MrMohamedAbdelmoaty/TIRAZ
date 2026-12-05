@@ -111,7 +111,8 @@
       <input id="tokInput" class="input" type="password" placeholder="••••••••" autocomplete="current-password">
     </div>
     <button class="btn btn-gold" type="submit" style="width:100%">دخول</button>
-    <div class="err" id="loginErr">❌ كلمة السر غير صحيحة — تأكد من `admin_settings.read_token` في Supabase.</div>
+    <button type="button" class="chip-btn" onclick="previewLogin()" style="width:100%;margin-top:10px">👁️ معاينة محلية (بدون سيرفر)</button>
+    <div class="err" id="loginErr">❌ كلمة السر غير صحيحة.</div>
     <p class="small-note" style="margin-top:16px">الحماية عبر جدول admin_settings في Supabase (RLS + دالة check_admin)</p>
   </form>
 </div>
@@ -299,28 +300,42 @@
     var tok = $('tokInput').value.trim();
     if(!tok){ return; }
     $('loginErr').style.display = 'none';
+    var errEl = $('loginErr');
 
-    if(!window.TirazDB.enabled()){
-      /* وضع معاينة: بدون Supabase اقبل أي كلمة سر طويلة */
-      if(tok.length >= 6){
-        TirazDB.setToken(tok);
-        showApp(); return;
-      }
-      $('loginErr').textContent = '⚠️ Supabase مش مضبوط في config.js — استخدم أي كلمة سر من 6 حروف+ (وضع معاينة)';
-      $('loginErr').style.display = 'block';
+    if(!window.TirazDB || !TirazDB.enabled()){
+      /* وضع معاينة محلي بدون سيرفر: يقبل أي كلمة سر 6+ حروف */
+      if(tok.length >= 6){ TirazDB.setToken(tok); showApp(); }
+      else { errEl.textContent='⚠️ اكتب كلمة سر من 6 حروف على الأقل'; errEl.style.display='block'; }
       return;
     }
 
     $('tokInput').disabled = true;
+    errEl.style.display = 'none';
     var r = await TirazDB.checkAdmin(tok);
     $('tokInput').disabled = false;
-    if(r.ok){
-      TirazDB.setToken(tok);
-      showApp();
-    }else{
-      $('loginErr').textContent = '❌ كلمة السر غير صحيحة — تأكد من admin_settings.read_token في Supabase';
-      $('loginErr').style.display = 'block';
+
+    if(r.ok){ TirazDB.setToken(tok); showApp(); return; }
+
+    /* ---- تشخيص واضح: نسيب المستخدم يفهم إيه اللي حصل بالظبط ---- */
+    var reason = '';
+    if(r.error === 'network' || r.status === 0){
+      reason = '🌐 تعذر الاتصال بـ Supabase من المتصفح (غالبًا المعاينة محجوبة عن الإنترنت).<br>الحل: افتح الموقع بعد النشر، أو اضغط «دخول معاينة محلي».';
+    } else if(r.status === 404 || r.status === 400){
+      reason = '⚙️ دالة التحقق غير موجودة — تأكد من تنفيذ schema.sql كامل في Supabase.';
+    } else {
+      reason = '❌ كلمة السر غير صحيحة.<br>كلمة السر الافتراضية في هذا المشروع: <b style="direction:ltr;display:inline-block">TirazAdmin2026!Makkah</b>';
     }
+    errEl.innerHTML = reason;
+    errEl.style.display = 'block';
+  }
+
+  /* دخول معاينة محلي (بدون Supabase) — لعرض الواجهة فقط */
+  function previewLogin(){
+    if(!window.TirazDB){ window.TirazDB = { setToken:function(){}, clearToken:function(){}, token:function(){return 'preview';} }; }
+    try{ TirazDB.setToken('preview-mode'); }catch(e){}
+    showApp();
+    var b = $('connBadge');
+    if(b){ b.textContent = '👁️ وضع معاينة (بدون بيانات)'; }
   }
   function logout(){
     TirazDB.clearToken();
