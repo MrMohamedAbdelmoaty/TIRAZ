@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأسئلة الشائعة والسياسات | طِراز</title>
+<meta name="description" content="كل ما تحتاج معرفته قبل الطلب: الشحن، التعديل، الاستبدال والإرجاع، الدفع، وتجربة الشركات والكميات.">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .page-hero{background:radial-gradient(800px 380px at 85% -10%, rgba(200,162,74,.16), transparent 60%), var(--cream);padding:60px 0;border-bottom:1px solid var(--line)}
+  .page-hero h1{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.3;margin-top:14px}
+  .page-hero p{color:#4c5148;margin-top:12px;max-width:600px;font-size:15.5px}
+
+  .faq-wrap{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:60px 0 80px;align-items:start}
+  .faq-nav{position:sticky;top:96px;display:grid;gap:6px}
+  .faq-nav a{padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;color:#4c5148;transition:.2s;border:1px solid transparent}
+  .faq-nav a:hover{background:var(--cream-2);color:var(--emerald)}
+  .faq-nav .t{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:6px}
+
+  .faq-group{margin-bottom:44px}
+  .faq-group h2{font-size:21px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .faq-group h2 .g-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+  details{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin-bottom:10px;transition:.2s;
+  }
+  details[open]{border-color:#d9c99f;box-shadow:0 10px 26px -18px rgba(15,61,46,.35)}
+  summary{
+    font-weight:700;font-size:14.5px;cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:20px;color:var(--gold);font-weight:400;flex:0 0 auto;transition:.2s}
+  details[open] summary::after{content:"−"}
+  details p{font-size:13.5px;color:#4c5148;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  details ul{margin:10px 0 0 0;padding-right:18px}
+  details li{font-size:13.5px;color:#4c5148;margin-bottom:6px}
+  @media(max-width:900px){.faq-wrap{grid-template-columns:1fr}.faq-nav{position:static;grid-template-columns:repeat(2,1fr)}}
+
+  .help-band{background:var(--emerald);color:var(--cream);padding:50px 0;text-align:center}
+  .help-band h2{color:var(--white);font-size:24px}
+  .help-band p{opacity:.85;font-size:14px;margin:10px auto 22px;max-width:480px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>🚚 توصيل لكل مناطق المملكة — ومكة المكرمة خلال 48 ساعة</span>
+    <span>خصم <b>10%</b> على أول طلب بالكود <b>FIRST10</b></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#0f3d2e"/>
+        <path d="M14 34 L24 12 L34 34" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5 27.5 H29.5" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="24" cy="12" r="2" fill="#c8a24a"/>
+      </svg>
+      <span class="logo-txt"><b>طِراز</b><span>تطريز بالأسماء · مكة المكرمة</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html#studio">صمّم طلبك</a>
+      <a href="index.html#shop">المنتجات</a>
+      <a href="index.html#b2b">للشركات والفنادق</a>
+      <a href="about.html">عن المشغل</a>
+      <a href="faq.html" class="active">الأسئلة الشائعة</a>
+      <a href="index.html#contact">تواصل</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang-sw" href="en/index.html">EN</a>
+      <a class="btn btn-gold" href="index.html#studio" style="padding:12px 22px">اطلب بالاسم</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="tag">❓ مركز المساعدة</span>
+    <h1>الأسئلة الشائعة والسياسات</h1>
+    <p>كل حاجة عن الشحن، التعديل، الإرجاع، والدفع — مكتوبة بوضوح من غير كلام ملوش لازمة.</p>
+  </div>
+</section>
+
+<div class="wrap faq-wrap">
+  <aside class="faq-nav">
+    <div class="t">الأقسام</div>
+    <a href="#orders">الطلبات والتخصيص</a>
+    <a href="#shipping">الشحن والتوصيل</a>
+    <a href="#returns">الاستبدال والإرجاع</a>
+    <a href="#payment">الدفع</a>
+    <a href="#b2b-faq">الشركات والكميات</a>
+    <a href="#sizes">المقاسات والعناية</a>
+  </aside>
+
+  <main>
+    <section class="faq-group" id="orders">
+      <h2><span class="g-dot"></span>الطلبات والتخصيص</h2>
+      <details open>
+        <summary>هل أقدر أشوف الاسم قبل التطريز؟</summary>
+        <p>أيوة. في استوديو التخصيص بتشوف معاينة فورية على المنتج. وقبل التنفيذ بنبعتلك صورة الخط على واتساب، وتعدّل براحتك <b>مجانًا</b> قبل ما نشغّل المكنة.</p>
+      </details>
+      <details>
+        <summary>هل التطريز حقيقي ولا طباعة؟</summary>
+        <p>تطريز خيط حقيقي على مكناتنا — مش طباعة حرارية ولا ستيكر. عشان كده القطعة بتعيش سنين وبعد الغسيل.</p>
+      </details>
+      <details>
+        <summary>أقدر أطرز لوجو خاص بي؟</summary>
+        <p>أكيد. ارفع اللوجو في فورم عرض السعر أو على واتساب بصيغة PNG أو AI أو PDF. هنعملك <b>عينة تطريز</b> قبل تنفيذ الكمية.</p>
+      </details>
+      <details>
+        <summary>كم مدة التنفيذ؟</summary>
+        <p>الطلب الفردي 3–5 أيام عمل. داخل مكة ممكن 48 ساعة للطلبات الجاهزة. طلبات الشركات بتتفق على جدول تسليم بعد اعتماد العينة.</p>
+      </details>
+    </section>
+
+    <section class="faq-group" id="shipping">
+      <h2><span class="g-dot"></span>الشحن والتوصيل</h2>
+      <details>
+        <summary>بتوصلوا فين وكم؟</summary>
+        <ul>
+          <li><b>مكة المكرمة:</b> 25 ر.س — خلال 48 ساعة (مجاني فوق 300 ر.س)</li>
+          <li><b>جدة، المدينة، الطائف:</b> 30 ر.س — 2–3 أيام عمل</li>
+          <li><b>باقي المملكة:</b> 35 ر.س — 3–5 أيام عمل</li>
+          <li><b>طلبات الشركات:</b> أسعار شحن مخصوصة حسب الكمية والموقع</li>
+        </ul>
+      </details>
+      <details>
+        <summary>بتغلّفوا كهدية؟</summary>
+        <p>أيوة، التغليف كهدية <b>مجاني</b> وبتقدر تضيف كارت إهداء مكتوب. اطلبها في ملاحظات الطلب أو على واتساب.</p>
+      </details>
+      <details>
+        <summary>أقدر أتابع الشحنة؟</summary>
+        <p>بنبعتلك رقم التتبع على واتساب لحظة الشحن، مع صورة القطعة قبل التغليف.</p>
+      </details>
+    </section>
+
+    <section class="faq-group" id="returns">
+      <h2><span class="g-dot"></span>الاستبدال والإرجاع</h2>
+      <details>
+        <summary>هل المنتجات المطرزة قابلة للإرجاع؟</summary>
+        <p>
+          المنتجات المطرزة بالأسماء <b>مخصصة لك شخصيًا</b>، فمش بنقدر نعيد بيعها لحد تاني — عشان كده الإرجاع بيقتصر على:
+        </p>
+        <ul>
+          <li>وجود عيب تصنيع واضح في التطريز أو القطعة</li>
+          <li>اختلاف الاسم أو اللون عن اللي اعتمدته في المعاينة</li>
+          <li>تلف أثناء الشحن (بنستبدله مجانًا)</li>
+        </ul>
+        <p>في الحالات دي بنصلح أو نستبدل <b>مجانًا</b>، مع صورة للمشكلة خلال 48 ساعة من الاستلام.</p>
+      </details>
+      <details>
+        <summary>غلطت في الاسم — أقدر أعدّل؟</summary>
+        <p>لو المكنة لسه ما اشتغلتش (خلال 24 ساعة من الطلب) بنعدّل فورًا مجانًا. بعد بدء التطريز بنتفق على إعادة تنفيذ بسعر التكلفة.</p>
+      </details>
+      <details>
+        <summary>المنتجات غير المطرزة (من غير اسم)؟</summary>
+        <p>يمكن إرجاعها خلال 3 أيام بحالتها الأصلية، ما عدا العبايات المخصّصة بالمقاس.</p>
+      </details>
+    </section>
+
+    <section class="faq-group" id="payment">
+      <h2><span class="g-dot"></span>الدفع</h2>
+      <details>
+        <summary>إيه وسائل الدفع المتاحة؟</summary>
+        <ul>
+          <li><b>الدفع عند الاستلام</b> (COD) — متاح لكل مناطق المملكة</li>
+          <li><b>مدى / فيزا / ماستركارد / Apple Pay</b> — قريبًا مع تفعيل البوابة</li>
+          <li><b>تحويل بنكي</b> — لطلبات الشركات</li>
+        </ul>
+      </details>
+      <details>
+        <summary>هل الدفع آمن؟</summary>
+        <p>أيوة — الدفع الإلكتروني بيمر عبر بوابة دفع مرخصة، ومش بنخزّن بيانات بطاقتك عندنا.</p>
+      </details>
+    </section>
+
+    <section class="faq-group" id="b2b-faq">
+      <h2><span class="g-dot"></span>الشركات والكميات</h2>
+      <details>
+        <summary>إيه أقل كمية لطلب الشركات؟</summary>
+        <p>بنبدأ من <b>10 قطع</b>. لكل كمية سعر مخصوص، وكل ما الكمية زادت السعر للقطعة بيقل.</p>
+      </details>
+      <details>
+        <summary>عايز عينة قبل الكمية الكبيرة</summary>
+        <p>بنعملك <b>عينة تطريز واحدة</b> بسعر رمزي بيتخصم بالكامل من قيمة الطلب الكبير بعد الموافقة.</p>
+      </details>
+      <details>
+        <summary>بتتعاملوا مع فواتير وضريبة؟</summary>
+        <p>أيوة — بنصدر فاتورة ضريبية للشركات، ومعانا سجل تجاري / وثيقة عمل حر. اذكر بياناتك في فورم عرض السعر.</p>
+      </details>
+      <details>
+        <summary>جدول تسليم للكميات الكبيرة؟</summary>
+        <p>بنقسم التسليم على دفعات أسبوعية عشان تستلم من غير ما تخزّن كمية كبيرة مرة واحدة — بنتفق على الجدول في عرض السعر.</p>
+      </details>
+    </section>
+
+    <section class="faq-group" id="sizes">
+      <h2><span class="g-dot"></span>المقاسات والعناية</h2>
+      <details>
+        <summary>إزاي أختار مقاس العباية؟</summary>
+        <p>عندنا دليل مقاسات بالطول والكتف. لو محتار، ابعتلنا طولك على واتساب وهنرشحلك المقاس الأنسب مجانًا.</p>
+      </details>
+      <details>
+        <summary>إزاي أغسل القطعة المطرزة؟</summary>
+        <ul>
+          <li>غسيل على الوجه الداخلي في ماء بارد أو يدوي</li>
+          <li>ممنوع المُبيّض (كلور) والمجفف الحراري</li>
+          <li>كوي من الوجه الداخلي على حرارة منخفضة</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+</div>
+
+<section class="help-band">
+  <div class="wrap">
+    <h2>سؤالك مش هنا؟</h2>
+    <p>كلّمنا على واتساب — بنرد في أقل من ساعة في أوقات العمل.</p>
+    <a class="btn btn-gold" href="https://wa.me/966500000000">اسأل على واتساب</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px">
+          <svg class="logo-mark" viewBox="0 0 48 48" fill="none">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#14523d"/>
+            <path d="M14 34 L24 12 L34 34" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.5 27.5 H29.5" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-txt"><b style="color:#e8cf8f">طِراز</b><span style="color:rgba(250,246,238,.7)">تطريز بالأسماء · مكة</span></span>
+        </div>
+        <p style="font-size:13px;opacity:.8;max-width:300px">مشغل تطريز حقيقي في مكة المكرمة. تطريز عادي وترتر وشنيط — للقطعة الواحدة وللشركات بالكميات.</p>
+      </div>
+      <div>
+        <h4>المتجر</h4>
+        <ul>
+          <li><a href="index.html#studio">صمّم طلبك</a></li>
+          <li><a href="index.html#shop">المنتجات</a></li>
+          <li><a href="index.html#b2b">عروض الشركات</a></li>
+          <li><a href="about.html">عن المشغل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>المساعدة</h4>
+        <ul>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li><a href="faq.html#shipping">سياسة الشحن</a></li>
+          <li><a href="faq.html#returns">الاستبدال والإرجاع</a></li>
+          <li><a href="faq.html#sizes">دليل المقاسات</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li>📍 مكة المكرمة — حي العزيزية</li>
+          <li>📱 <a href="https://wa.me/966500000000">واتساب: 966500000000</a></li>
+          <li>✉️ hello@tiraz.sa</li>
+          <li>🕘 السبت–الخميس 9ص – 9م</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 طِراز — كل الحقوق محفوظة</span>
+      <span>سجل تجاري / وثيقة عمل حر: ——— · الرقم الضريبي: ———</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966500000000" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3Zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 0 1 5.4 16C5.4 10.1 10.1 5.4 16 5.4S26.6 10.1 26.6 16 21.9 26.6 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-.9-.8-1.6-1.9-1.7-2.2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7 0 1.6 1.2 3.1 1.3 3.3.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5 0-.2-.2-.2-.5-.4Z"/></svg>
+</a>
+
+<script src="assets/config.js"></script>
+<script src="assets/db.js"></script>
+<script src="assets/cart.js"></script>
+<script src="assets/site.js"></script>
+<script>TirazCart.renderBadge();</script>
+</body>
+</html>

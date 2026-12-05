@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | طِراز</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  body{background:var(--cream)}
+
+  /* ---------- LOGIN ---------- */
+  .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;
+    background:radial-gradient(800px 400px at 80% -10%, rgba(200,162,74,.16), transparent 60%), var(--cream)}
+  .login-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:36px;width:min(430px,100%);
+    box-shadow:0 30px 60px -30px rgba(15,61,46,.35);text-align:center}
+  .login-card .mark{margin:0 auto 16px}
+  .login-card h1{font-size:21px;margin-bottom:4px}
+  .login-card p{font-size:13px;color:var(--muted);margin-bottom:22px}
+  .login-card .field{text-align:right}
+  .err{display:none;background:#fdf1ee;border:1px solid #ecc9c1;color:#9c4633;border-radius:10px;padding:10px 14px;font-size:12.5px;margin-top:10px;text-align:right}
+
+  /* ---------- SHELL ---------- */
+  .admin-wrap{max-width:1320px;margin:0 auto;padding:24px 20px 90px}
+  .admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .admin-head .who{display:flex;align-items:center;gap:12px}
+  .admin-avatar{width:46px;height:46px;border-radius:14px;background:var(--emerald);color:var(--gold-2);display:grid;place-items:center;font-weight:800;font-size:16px}
+  .admin-head h1{font-size:20px;line-height:1.2}
+  .admin-head p{font-size:12px;color:var(--muted)}
+  .head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chip-btn{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+  .chip-btn:hover{border-color:var(--gold)}
+  .chip-btn.danger{color:#9c4633;border-color:#ecc9c1}
+  .conn-badge{font-size:11.5px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--white)}
+  .conn-badge.ok{background:#e9f4ee;border-color:#bcdccb;color:#1d5c3d}
+  .conn-badge.off{background:#fdf1ee;border-color:#ecc9c1;color:#9c4633}
+
+  /* ---------- KPIs ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+  .kpi{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .kpi span{font-size:11.5px;color:var(--muted);display:block}
+  .kpi b{font-size:21px;color:var(--emerald);display:block;margin-top:4px}
+  @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- TABS ---------- */
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+  .tab.on{background:var(--emerald);border-color:var(--emerald);color:var(--cream)}
+
+  /* ---------- TABLE ---------- */
+  .tbl-wrap{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
+  th{background:var(--cream-2);text-align:right;padding:12px 14px;font-size:12px;color:#4c5148;white-space:nowrap;position:sticky;top:0}
+  td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+  tbody tr:hover{background:rgba(200,162,74,.05)}
+  .pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;display:inline-block}
+  .p-new{background:#fdf3d9;color:#8a6116}
+  .p-ok{background:#e9f4ee;color:#1d5c3d}
+  .p-ship{background:#e8eefb;color:#2c4d91}
+  .p-b2b{background:#efe9fb;color:#553a91}
+  .p-off{background:#f2efe9;color:#6b6f66}
+  td .sub{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .money{font-weight:800;color:var(--emerald);white-space:nowrap}
+  select.small{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:12px;background:var(--cream);max-width:130px}
+  .icon-btn{border:1px solid var(--line);background:var(--white);border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:12px;display:inline-grid;place-items:center;transition:.15s}
+  .icon-btn:hover{border-color:var(--gold)}
+  .icon-btn.del:hover{border-color:#ecc9c1;background:#fdf1ee}
+  .empty-state{text-align:center;padding:54px 20px;color:var(--muted);font-size:14px}
+  .sub-tbl thead th{background:#faf6ee}
+
+  /* ---------- SETTINGS FORM ---------- */
+  .settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;padding:22px}
+  .settings-grid .full{grid-column:1/-1}
+  .settings-grid textarea{min-height:80px;resize:vertical;font-family:inherit}
+  .settings-actions{display:flex;gap:10px;padding:0 22px 22px;align-items:center;flex-wrap:wrap}
+  .saved-msg{display:none;color:#1d5c3d;font-size:12.5px;font-weight:700}
+  @media(max-width:760px){.settings-grid{grid-template-columns:1fr}}
+
+  /* ---------- PRODUCT MODAL ---------- */
+  .modal-bg{position:fixed;inset:0;background:rgba(15,25,20,.5);display:none;place-items:center;z-index:200;padding:20px}
+  .modal-bg.on{display:grid}
+  .modal{background:var(--white);border-radius:22px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:26px}
+  .modal h3{font-size:17px;margin-bottom:16px}
+  .modal .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer}
+  .switch input{width:16px;height:16px;accent-color:var(--emerald)}
+  .setup-box{background:#fffaf0;border:1px dashed #d9c99f;border-radius:16px;padding:20px;margin-bottom:20px;display:none}
+  .setup-box h3{font-size:15px;margin-bottom:6px}
+  .setup-box p{font-size:12.5px;color:var(--muted)}
+  .setup-box code{background:var(--cream-2);padding:2px 8px;border-radius:6px;font-size:11.5px;direction:ltr;display:inline-block}
+  .toast2{position:fixed;bottom:24px;right:24px;background:var(--emerald);color:var(--cream);padding:13px 20px;border-radius:14px;font-size:13px;font-weight:600;z-index:300;opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none}
+  .toast2.on{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="login-wrap" id="loginView">
+  <form class="login-card" onsubmit="doLogin(event)">
+    <svg class="mark" width="56" height="56" viewBox="0 0 48 48" fill="none">
+      <rect x="2" y="2" width="44" height="44" rx="12" fill="#0f3d2e"/>
+      <path d="M14 34 L24 12 L34 34" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 27.5 H29.5" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="24" cy="12" r="2" fill="#c8a24a"/>
+    </svg>
+    <h1>لوحة تحكم طِراز</h1>
+    <p>أهلاً محمد عبدالمعطى — ادخل كلمة سر الإدارة</p>
+    <div class="field">
+      <label for="tokInput">كلمة السر</label>
+      <input id="tokInput" class="input" type="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn btn-gold" type="submit" style="width:100%">دخول</button>
+    <div class="err" id="loginErr">❌ كلمة السر غير صحيحة — تأكد من `admin_settings.read_token` في Supabase.</div>
+    <p class="small-note" style="margin-top:16px">الحماية عبر جدول admin_settings في Supabase (RLS + دالة check_admin)</p>
+  </form>
+</div>
+
+<!-- ================= SHELL ================= -->
+<div class="admin-wrap" id="appView" style="display:none">
+  <div class="admin-head">
+    <div class="who">
+      <span class="admin-avatar">م</span>
+      <div>
+        <h1>لوحة تحكم <span id="brandLabel">طِراز</span></h1>
+        <p>مرحبًا <b id="adminNameLabel">محمد عبدالمعطى</b> 👋 — تحكم كامل في المتجر</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="conn-badge" id="connBadge">—</span>
+      <button class="chip-btn" onclick="loadAll()">↻ تحديث</button>
+      <a class="chip-btn" href="../index.html" target="_blank">→ المتجر</a>
+      <button class="chip-btn danger" onclick="logout()">خروج</button>
+    </div>
+  </div>
+
+  <div class="setup-box" id="setupBox">
+    <h3>⚠️ قاعدة البيانات لسه مش مربوطة</h3>
+    <p>املا <code>SUPABASE_URL</code> و <code>SUPABASE_ANON_KEY</code> في <code>assets/config.js</code>، ونفّذ <code>supabase/schema.sql</code> في SQL Editor.<br>
+       ثم كلمة السر الافتراضية هي <code>change-me-please</code> — غيّرها فورًا:
+       <code>update public.admin_settings set read_token='كلمتك' where id=1;</code></p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span>طلبات اليوم</span><b id="kToday">0</b></div>
+    <div class="kpi"><span>طلبات جديدة</span><b id="kNew">0</b></div>
+    <div class="kpi"><span>عروض B2B جديدة</span><b id="kQuotes">0</b></div>
+    <div class="kpi"><span>الإيراد المسجل</span><b id="kRevenue">0</b></div>
+    <div class="kpi"><span>منتجات نشطة</span><b id="kProducts">0</b></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="orders" onclick="switchTab(this)">📦 الطلبات</button>
+    <button class="tab" data-tab="products" onclick="switchTab(this)">🧵 المنتجات</button>
+    <button class="tab" data-tab="quotes" onclick="switchTab(this)">🏢 عروض الأسعار</button>
+    <button class="tab" data-tab="settings" onclick="switchTab(this)">⚙️ إعدادات المتجر</button>
+    <button class="tab" data-tab="subs" onclick="switchTab(this)">✉️ المشتركون</button>
+  </div>
+
+  <!-- ORDERS -->
+  <div class="tbl-wrap" id="tab-orders">
+    <table>
+      <thead><tr>
+        <th>المرجع</th><th>العميل</th><th>النوع</th><th>التفاصيل</th><th>المدينة</th>
+        <th>التاريخ</th><th>الإجمالي</th><th>الحالة</th><th></th>
+      </tr></thead>
+      <tbody id="ordersBody"><tr><td colspan="9"><div class="empty-state">جارٍ التحميل…</div></td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="tbl-wrap" id="tab-products" style="display:none">
+    <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)">
+      <div style="font-size:13px;color:var(--muted)">كل تعديل هنا بيظهر في المتجر فورًا (بدون كود)</div>
+      <button class="chip-btn" onclick="openProductModal()">＋ إضافة منتج</button>
+    </div>
+    <table>
+      <thead><tr>
+        <th>المنتج</th><th>الفئة</th><th>السعر الأساسي</th><th>B2B</th><th>الكمية الأدنى</th><th>الحالة</th><th>الترتيب</th><th></th>
+      </tr></thead>
+      <tbody id="productsBody"><tr><td colspan="8"><div class="empty-state">جارٍ التحميل…</div></td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- QUOTES -->
+  <div class="tbl-wrap" id="tab-quotes" style="display:none">
+    <table>
+      <thead><tr><th>الجهة</th><th>النوع</th><th>الكمية</th><th>الجوال</th><th>لوجو</th><th>التاريخ</th><th>الحالة</th><th></th></tr></thead>
+      <tbody id="quotesBody"><tr><td colspan="8"><div class="empty-state">لا توجد عروض بعد</div></td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="tbl-wrap" id="tab-settings" style="display:none">
+    <div style="padding:18px 22px 0">
+      <h3 style="font-size:16px">إعدادات المتجر <span style="font-size:12px;color:var(--muted);font-weight:400">— كل ما تعدّله هنا يظهر فورًا على الموقع</span></h3>
+    </div>
+    <form onsubmit="saveSettings(event)">
+      <div class="settings-grid">
+        <div class="field"><label>اسم البراند (عربي)</label><input class="input" id="s_brand_name_ar" placeholder="طِراز"></div>
+        <div class="field"><label>اسم البراند (إنجليزي)</label><input class="input" id="s_brand_name_en" placeholder="Tiraz"></div>
+
+        <div class="field full"><label>شريط الإعلان أعلى الموقع</label><input class="input" id="s_announcement" placeholder="خصم 10% على أول طلب بالكود FIRST10"></div>
+
+        <div class="field full"><label>عنوان الصفحة الرئيسية <span style="color:var(--muted);font-weight:400">(ضع * حول الكلمة الذهبية*)</span></label>
+          <input class="input" id="s_hero_title" placeholder="اسمك، مطرَّز *بحرفية* من قلب مكة المكرمة"></div>
+
+        <div class="field full"><label>النص التعريفي تحت العنوان</label>
+          <textarea class="input" id="s_hero_sub" placeholder="مش طباعة ولا ستيكر…"></textarea></div>
+
+        <div class="field"><label>رقم الواتساب (دولي بدون +)</label><input class="input" id="s_whatsapp" placeholder="9665xxxxxxxx" dir="ltr"></div>
+        <div class="field"><label>البريد الإلكتروني</label><input class="input" id="s_email" placeholder="hello@tiraz.sa" dir="ltr"></div>
+
+        <div class="field"><label>المدينة</label><input class="input" id="s_city" placeholder="مكة المكرمة"></div>
+        <div class="field"><label>العنوان الظاهر</label><input class="input" id="s_address" placeholder="مكة المكرمة — حي العزيزية"></div>
+
+        <div class="field"><label>اسم الأدمن</label><input class="input" id="s_admin_name" placeholder="محمد عبدالمعطى"></div>
+        <div class="field"><label>إنستجرام (رابط كامل)</label><input class="input" id="s_instagram" placeholder="https://instagram.com/..." dir="ltr"></div>
+
+        <div class="field"><label>السجل التجاري / وثيقة العمل الحر</label><input class="input" id="s_cr_number" placeholder="1010xxxxxx" dir="ltr"></div>
+        <div class="field"><label>الرقم الضريبي</label><input class="input" id="s_vat_number" placeholder="3000xxxxxx" dir="ltr"></div>
+
+        <div class="field"><label>شحن مكة (ر.س)</label><input class="input" id="s_shipping_makkah" type="number" step="0.01"></div>
+        <div class="field"><label>شحن الغربية (جدة/المدينة/الطائف)</label><input class="input" id="s_shipping_west" type="number" step="0.01"></div>
+        <div class="field"><label>شحن باقي المملكة</label><input class="input" id="s_shipping_ksa" type="number" step="0.01"></div>
+        <div class="field"><label>شحن مجاني فوق (ر.س)</label><input class="input" id="s_free_above" type="number" step="0.01"></div>
+      </div>
+      <div class="settings-actions">
+        <button class="btn btn-gold" type="submit">💾 حفظ الإعدادات</button>
+        <span class="saved-msg" id="savedMsg">✓ تم الحفظ — ظهرت على الموقع فورًا</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- SUBS -->
+  <div class="tbl-wrap" id="tab-subs" style="display:none">
+    <table class="sub-tbl">
+      <thead><tr><th>الإيميل</th><th>اللغة</th><th>التاريخ</th></tr></thead>
+      <tbody id="subsBody"><tr><td colspan="3"><div class="empty-state">لا مشتركين بعد</div></td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-bg" id="prodModal">
+  <form class="modal" onsubmit="saveProduct(event)">
+    <h3 id="prodModalTitle">إضافة منتج</h3>
+    <input type="hidden" id="p_id">
+    <div class="field"><label>Slug (معرّف فريد — إنجليزي بدون مسافات)</label><input class="input" id="p_slug" placeholder="prayer-rug" dir="ltr"></div>
+    <div class="field"><label>الاسم عربي</label><input class="input" id="p_name_ar" placeholder="سجادة صلاة مطرزة"></div>
+    <div class="field"><label>الاسم إنجليزي</label><input class="input" id="p_name_en" placeholder="Embroidered prayer rug" dir="ltr"></div>
+    <div class="field"><label>الوصف عربي</label><textarea class="input" id="p_desc_ar" style="min-height:70px"></textarea></div>
+    <div class="row3">
+      <div class="field"><label>السعر (ر.س)</label><input class="input" id="p_price" type="number" step="0.01" placeholder="149"></div>
+      <div class="field"><label>الفئة</label><input class="input" id="p_category" placeholder="rug" dir="ltr"></div>
+      <div class="field"><label>الكمية الأدنى</label><input class="input" id="p_minqty" type="number" value="1"></div>
+    </div>
+    <div class="row3" style="margin-bottom:14px">
+      <div class="field" style="margin:0"><label>ترتيب العرض</label><input class="input" id="p_sort" type="number" value="0"></div>
+      <div class="field" style="margin:0;display:flex;align-items:end"><label class="switch"><input type="checkbox" id="p_b2b"> منتج شركات (B2B)</label></div>
+      <div class="field" style="margin:0;display:flex;align-items:end"><label class="switch"><input type="checkbox" id="p_active" checked> نشط ويظهر في المتجر</label></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="chip-btn" onclick="closeProductModal()">إلغاء</button>
+      <button class="btn btn-gold" type="submit">💾 حفظ المنتج</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast2" id="toast2"></div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/db.js"></script>
+<script>
+  /* ================= STATE ================= */
+  var PRODUCTS = [];
+
+  /* ================= HELPERS ================= */
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return (Number(n)||0).toLocaleString('ar-EG') + ' ر.س'; }
+  function dateStr(d){ return new Date(d).toLocaleDateString('ar-EG', { day:'numeric', month:'short', year:'numeric' }); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var toastTimer;
+  function toast(msg){
+    var t=$('toast2'); t.textContent=msg; t.classList.add('on');
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  }
+  function pillStatus(s){
+    var m={ new:['جديد','p-new'], confirmed:['مؤكد','p-ok'], design_approved:['التصميم معتمد','p-ok'],
+            in_production:['في التنفيذ','p-ship'], shipped:['تم الشحن','p-ship'], delivered:['تم التسليم','p-ok'],
+            cancelled:['ملغي','p-off'] };
+    var v=m[s]||[s,'p-new'];
+    return '<span class="pill '+v[1]+'">'+v[0]+'</span>';
+  }
+
+  /* ================= LOGIN ================= */
+  async function doLogin(e){
+    e.preventDefault();
+    var tok = $('tokInput').value.trim();
+    if(!tok){ return; }
+    $('loginErr').style.display = 'none';
+
+    if(!window.TirazDB.enabled()){
+      /* وضع معاينة: بدون Supabase اقبل أي كلمة سر طويلة */
+      if(tok.length >= 6){
+        TirazDB.setToken(tok);
+        showApp(); return;
+      }
+      $('loginErr').textContent = '⚠️ Supabase مش مضبوط في config.js — استخدم أي كلمة سر من 6 حروف+ (وضع معاينة)';
+      $('loginErr').style.display = 'block';
+      return;
+    }
+
+    $('tokInput').disabled = true;
+    var r = await TirazDB.checkAdmin(tok);
+    $('tokInput').disabled = false;
+    if(r.ok){
+      TirazDB.setToken(tok);
+      showApp();
+    }else{
+      $('loginErr').textContent = '❌ كلمة السر غير صحيحة — تأكد من admin_settings.read_token في Supabase';
+      $('loginErr').style.display = 'block';
+    }
+  }
+  function logout(){
+    TirazDB.clearToken();
+    location.reload();
+  }
+  function showApp(){
+    $('loginView').style.display = 'none';
+    $('appView').style.display = 'block';
+    document.body.style.background = 'var(--cream)';
+    loadAll();
+  }
+
+  /* ================= LOAD ================= */
+  function checkConn(){
+    var badge=$('connBadge'), setup=$('setupBox');
+    if(window.TirazDB.enabled()){
+      badge.className='conn-badge ok'; badge.textContent='✓ Supabase متصل';
+      setup.style.display='none'; return true;
+    }
+    badge.className='conn-badge off'; badge.textContent='⚠️ وضع معاينة — غير مربوط';
+    setup.style.display='block'; return false;
+  }
+
+  async function loadAll(){
+    checkConn();
+    if(!window.TirazDB.enabled()){ renderEmptyPreview(); return; }
+    await Promise.all([loadOrders(), loadProducts(), loadQuotes(), loadSettings(), loadSubs()]);
+  }
+
+  function renderEmptyPreview(){
+    $('ordersBody').innerHTML = '<tr><td colspan="9"><div class="empty-state">Supabase مش مضبوط — اربطه في config.js لعرض الطلبات الحقيقية ⚠️</div></td></tr>';
+    $('productsBody').innerHTML = '<tr><td colspan="8"><div class="empty-state">اربط Supabase لعرض المنتجات</div></td></tr>';
+    $('quotesBody').innerHTML = '<tr><td colspan="8"><div class="empty-state">اربط Supabase لعرض العروض</div></td></tr>';
+    $('subsBody').innerHTML = '<tr><td colspan="3"><div class="empty-state">اربط Supabase</div></td></tr>';
+  }
+
+  /* ---------- ORDERS ---------- */
+  async function loadOrders(){
+    var tb=$('ordersBody');
+    var r = await TirazDB.adminList('orders','order=created_at.desc&limit=200');
+    if(!r.ok){ tb.innerHTML='<tr><td colspan="9"><div class="empty-state">تعذر القراءة — تحقق من كلمة السر وصلاحيات RLS ⚠️</div></td></tr>'; return; }
+    var rows = r.data || [];
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="9"><div class="empty-state">لا توجد طلبات بعد — أول طلب هيظهر هنا</div></td></tr>'; return; }
+    tb.innerHTML = rows.map(function(o){
+      var type = o.order_type==='b2b' ? '<span class="pill p-b2b">B2B</span>' : '<span class="pill p-ok">B2C</span>';
+      var det = o.embroidery_name ? ('الاسم: '+esc(o.embroidery_name)) : esc(o.org_name||'—');
+      if(o.thread_color) det += '<span class="sub">اللون: '+esc(o.thread_color)+'</span>';
+      var opts = ['new','confirmed','design_approved','in_production','shipped','delivered','cancelled'].map(function(st){
+        return '<option value="'+st+'" '+(o.status===st?'selected':'')+'>'+({new:'جديد',confirmed:'مؤكد',design_approved:'التصميم معتمد',in_production:'في التنفيذ',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي'})[st]+'</option>';
+      }).join('');
+      return '<tr>'+
+        '<td style="direction:ltr;white-space:nowrap">'+esc(o.order_ref||'—')+'</td>'+
+        '<td>'+esc(o.customer_name||'—')+'<span class="sub" dir="ltr">'+esc(o.customer_phone||'')+'</span></td>'+
+        '<td>'+type+'</td>'+
+        '<td style="max-width:210px">'+det+'</td>'+
+        '<td>'+esc(o.customer_city||'—')+'</td>'+
+        '<td style="white-space:nowrap">'+dateStr(o.created_at)+'</td>'+
+        '<td class="money">'+fmt(o.total)+'</td>'+
+        '<td><select class="small" onchange="changeOrderStatus(\''+o.id+'\', this.value)">'+opts+'</select>'+
+          (o.customer_phone ? '<a class="sub" dir="ltr" href="https://wa.me/'+String(o.customer_phone).replace(/[^0-9]/g,'')+'" target="_blank">واتساب ↗</a>' : '')+'</td>'+
+        '<td><button class="icon-btn del" title="حذف" onclick="deleteOrder(\''+o.id+'\')">🗑</button></td>'+
+      '</tr>';
+    }).join('');
+  }
+  async function changeOrderStatus(id, status){
+    var r = await TirazDB.adminUpdate('orders', id, { status: status });
+    toast(r.ok ? '✓ تم تحديث حالة الطلب' : '❌ فشل التحديث');
+    loadOrders();
+  }
+  async function deleteOrder(id){
+    if(!confirm('متأكد من حذف الطلب نهائيًا؟')) return;
+    var r = await TirazDB.adminDelete('orders', id);
+    toast(r.ok ? '✓ تم حذف الطلب' : '❌ فشل الحذف');
+    loadOrders();
+  }
+
+  /* ---------- PRODUCTS ---------- */
+  async function loadProducts(){
+    var tb=$('productsBody');
+    var r = await TirazDB.adminList('products','order=sort_order.asc');
+    if(!r.ok){ tb.innerHTML='<tr><td colspan="8"><div class="empty-state">تعذر تحميل المنتجات ⚠️</div></td></tr>'; return; }
+    PRODUCTS = r.data || [];
+    $('kProducts').textContent = PRODUCTS.filter(function(p){return p.is_active;}).length;
+    if(!PRODUCTS.length){ tb.innerHTML='<tr><td colspan="8"><div class="empty-state">لا منتجات — اضغط "إضافة منتج"</div></td></tr>'; return; }
+    tb.innerHTML = PRODUCTS.map(function(p){
+      return '<tr>'+
+        '<td><b>'+esc(p.name_ar)+'</b><span class="sub" dir="ltr">'+esc(p.slug||'')+'</span></td>'+
+        '<td>'+esc(p.category||'—')+'</td>'+
+        '<td class="money">'+fmt(p.base_price)+'</td>'+
+        '<td>'+(p.is_b2b?'<span class="pill p-b2b">B2B</span>':'—')+'</td>'+
+        '<td>'+esc(p.min_qty||1)+'</td>'+
+        '<td>'+(p.is_active?'<span class="pill p-ok">نشط</span>':'<span class="pill p-off">مخفي</span>')+'</td>'+
+        '<td>'+esc(p.sort_order||0)+'</td>'+
+        '<td style="white-space:nowrap">'+
+          '<button class="icon-btn" title="تعديل" onclick="openProductModal(\''+p.id+'\')">✏️</button> '+
+          '<button class="icon-btn del" title="حذف" onclick="deleteProduct(\''+p.id+'\')">🗑</button>'+
+        '</td>'+
+      '</tr>';
+    }).join('');
+  }
+  function openProductModal(id){
+    $('prodModal').classList.add('on');
+    $('prodModalTitle').textContent = id ? 'تعديل منتج' : 'إضافة منتج';
+    if(id){
+      var p = PRODUCTS.filter(function(x){ return x.id===id; })[0];
+      if(!p) return;
+      $('p_id').value=p.id; $('p_slug').value=p.slug||''; $('p_name_ar').value=p.name_ar||'';
+      $('p_name_en').value=p.name_en||''; $('p_desc_ar').value=p.description_ar||'';
+      $('p_price').value=p.base_price||0; $('p_category').value=p.category||'';
+      $('p_minqty').value=p.min_qty||1; $('p_sort').value=p.sort_order||0;
+      $('p_b2b').checked=!!p.is_b2b; $('p_active').checked=!!p.is_active;
+    }else{
+      $('prodModalTitle').textContent='إضافة منتج';
+      ['p_id','p_slug','p_name_ar','p_name_en','p_desc_ar','p_category'].forEach(function(x){ $(x).value=''; });
+      $('p_price').value=''; $('p_minqty').value=1; $('p_sort').value=0;
+      $('p_b2b').checked=false; $('p_active').checked=true;
+    }
+  }
+  function closeProductModal(){ $('prodModal').classList.remove('on'); }
+  async function saveProduct(e){
+    e.preventDefault();
+    var id = $('p_id').value;
+    var row = {
+      slug: $('p_slug').value.trim(),
+      name_ar: $('p_name_ar').value.trim(),
+      name_en: $('p_name_en').value.trim() || null,
+      description_ar: $('p_desc_ar').value.trim() || null,
+      base_price: Number($('p_price').value) || 0,
+      category: $('p_category').value.trim() || 'general',
+      min_qty: Number($('p_minqty').value) || 1,
+      sort_order: Number($('p_sort').value) || 0,
+      is_b2b: $('p_b2b').checked,
+      is_active: $('p_active').checked
+    };
+    if(!row.slug || !row.name_ar){ toast('⚠️ الـSlug والاسم العربي مطلوبان'); return; }
+    var r = id ? await TirazDB.adminUpdate('products', id, row) : await TirazDB.adminInsert('products', row);
+    if(r.ok){ toast('✓ تم حفظ المنتج'); closeProductModal(); loadProducts(); }
+    else { toast('❌ فشل الحفظ — تأكد من الصلاحيات'); }
+  }
+  async function deleteProduct(id){
+    if(!confirm('حذف المنتج نهائيًا؟')) return;
+    var r = await TirazDB.adminDelete('products', id);
+    toast(r.ok ? '✓ تم حذف المنتج' : '❌ فشل الحذف');
+    loadProducts();
+  }
+
+  /* ---------- QUOTES ---------- */
+  async function loadQuotes(){
+    var tb=$('quotesBody');
+    var r = await TirazDB.adminList('quotes','order=created_at.desc&limit=200');
+    if(!r.ok){ tb.innerHTML='<tr><td colspan="8"><div class="empty-state">تعذر تحميل العروض ⚠️</div></td></tr>'; return; }
+    var rows=r.data||[];
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="8"><div class="empty-state">لا توجد عروض أسعار بعد</div></td></tr>'; return; }
+    tb.innerHTML = rows.map(function(q){
+      var opts=['new','contacted','won','lost'].map(function(st){
+        return '<option value="'+st+'" '+(q.status===st?'selected':'')+'>'+({new:'جديد',contacted:'تم التواصل',won:'تم الاتفاق',lost:'خسارة'})[st]+'</option>';
+      }).join('');
+      return '<tr>'+
+        '<td><b>'+esc(q.org_name||'—')+'</b><span class="sub">'+esc(q.message||'')+'</span></td>'+
+        '<td>'+esc(q.org_type||'—')+'</td>'+
+        '<td>'+esc(q.qty_range||'—')+'</td>'+
+        '<td dir="ltr">'+esc(q.contact_phone||'—')+'</td>'+
+        '<td>'+(q.logo_url?'<a href="'+esc(q.logo_url)+'" target="_blank">عرض ↗</a>':'—')+'</td>'+
+        '<td style="white-space:nowrap">'+dateStr(q.created_at)+'</td>'+
+        '<td><select class="small" onchange="changeQuoteStatus(\''+q.id+'\', this.value)">'+opts+'</select></td>'+
+        '<td><button class="icon-btn del" onclick="deleteQuote(\''+q.id+'\')">🗑</button></td>'+
+      '</tr>';
+    }).join('');
+  }
+  async function changeQuoteStatus(id, status){
+    var r = await TirazDB.adminUpdate('quotes', id, { status: status });
+    toast(r.ok ? '✓ تم التحديث' : '❌ فشل');
+  }
+  async function deleteQuote(id){
+    if(!confirm('حذف العرض؟')) return;
+    var r = await TirazDB.adminDelete('quotes', id);
+    toast(r.ok ? '✓ تم الحذف' : '❌ فشل');
+    loadQuotes();
+  }
+
+  /* ---------- SETTINGS ---------- */
+  var SETTING_KEYS = ['brand_name_ar','brand_name_en','announcement','hero_title','hero_sub',
+    'whatsapp','email','city','address','admin_name','instagram','cr_number','vat_number',
+    'shipping_makkah','shipping_west','shipping_ksa','free_above'];
+  async function loadSettings(){
+    var r = await TirazDB.adminList('site_settings','id=eq.1&limit=1');
+    if(!r.ok || !r.data || !r.data[0]) return;
+    var s = r.data[0];
+    SETTING_KEYS.forEach(function(k){
+      var el=$('s_'+k); if(!el) return;
+      el.value = (s[k]==null?'':s[k]);
+    });
+    if(s.brand_name_ar) $('brandLabel').textContent = s.brand_name_ar;
+    if(s.admin_name) $('adminNameLabel').textContent = s.admin_name;
+  }
+  async function saveSettings(e){
+    e.preventDefault();
+    var patch={};
+    SETTING_KEYS.forEach(function(k){
+      var el=$('s_'+k); if(!el) return;
+      var v=el.value.trim();
+      patch[k]= v==='' ? null : v;
+    });
+    ['shipping_makkah','shipping_west','shipping_ksa','free_above'].forEach(function(k){
+      if(patch[k]!=null) patch[k]=Number(patch[k])||0;
+    });
+    var r = await TirazDB.adminUpdateSettings(patch);
+    if(r.ok){
+      $('savedMsg').style.display='inline';
+      setTimeout(function(){ $('savedMsg').style.display='none'; }, 3500);
+      toast('✓ تم حفظ الإعدادات — المتجر هيعرضها فورًا');
+      if(patch.brand_name_ar) $('brandLabel').textContent = patch.brand_name_ar;
+      if(patch.admin_name) $('adminNameLabel').textContent = patch.admin_name;
+    }else{
+      toast('❌ فشل الحفظ — تأكد من صلاحيات admin_settings');
+    }
+  }
+
+  /* ---------- SUBS ---------- */
+  async function loadSubs(){
+    var tb=$('subsBody');
+    var r = await TirazDB.adminList('subscribers','order=created_at.desc&limit=500');
+    if(!r.ok){ tb.innerHTML='<tr><td colspan="3"><div class="empty-state">تعذر التحميل ⚠️</div></td></tr>'; return; }
+    var rows=r.data||[];
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="3"><div class="empty-state">لا يوجد مشتركون بعد</div></td></tr>'; return; }
+    tb.innerHTML = rows.map(function(x){
+      return '<tr><td dir="ltr">'+esc(x.email)+'</td><td>'+esc(x.locale||'ar')+'</td><td>'+dateStr(x.created_at)+'</td></tr>';
+    }).join('');
+  }
+
+  /* ---------- KPI ---------- */
+  async function refreshKpis(){
+    var o = await TirazDB.adminList('orders','select=created_at,total,status&limit=1000');
+    var q = await TirazDB.adminList('quotes','select=status&limit=1000');
+    if(!o.ok) return;
+    var orders=o.data||[];
+    var today=new Date().toDateString();
+    $('kToday').textContent = orders.filter(function(x){ return new Date(x.created_at).toDateString()===today; }).length;
+    $('kNew').textContent = orders.filter(function(x){ return (x.status||'new')==='new'; }).length;
+    $('kRevenue').textContent = fmt(orders.reduce(function(a,b){ return a+(Number(b.total)||0); },0));
+    if(q.ok){ $('kQuotes').textContent = (q.data||[]).filter(function(x){ return (x.status||'new')==='new'; }).length; }
+  }
+  var _loadAll = loadAll;
+  loadAll = async function(){ _loadAll(); refreshKpis(); };
+
+  /* ---------- TABS ---------- */
+  function switchTab(btn){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('on'); });
+    btn.classList.add('on');
+    var tab=btn.getAttribute('data-tab');
+    ['orders','products','quotes','settings','subs'].forEach(function(t){
+      var el=$('tab-'+t); if(el) el.style.display = (t===tab?'':'none');
+    });
+  }
+
+  /* ---------- BOOT ---------- */
+  document.addEventListener('DOMContentLoaded', function(){
+    if(TirazDB.token()){ showApp(); }
+  });
+</script>
+</body>
+</html>

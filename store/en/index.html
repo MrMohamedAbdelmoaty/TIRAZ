@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiraz | Custom Embroidery from Makkah</title>
+<meta name="description" content="Custom name embroidery from Makkah — prayer rugs, baby gifts, sequin abayas and corporate embroidery. Real machines, real stitching.">
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .hero{
+    position:relative;overflow:hidden;
+    background:radial-gradient(900px 420px at 85% -10%, rgba(200,162,74,.20), transparent 60%),
+               radial-gradient(700px 380px at 10% 110%, rgba(15,61,46,.08), transparent 60%), var(--cream);
+  }
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:70px 0 80px}
+  .hero h1{font-size:clamp(30px,4.6vw,50px);font-weight:800;line-height:1.2}
+  .hero h1 em{font-style:normal;background:linear-gradient(120deg,#9c7a2c,var(--gold) 45%,#f0dca6 70%,#a98531);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:#4c5148;font-size:16.5px;margin:18px 0 26px;max-width:520px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-badges{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:13.5px;color:#3d423a;font-weight:600}
+  .hero-badges span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+  .hero-card{position:relative;background:var(--white);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 30px 60px -30px rgba(15,61,46,.35)}
+  .hero-card svg{width:100%;height:auto;display:block;border-radius:16px}
+  .hero-stamp{position:absolute;bottom:-16px;right:-10px;background:var(--emerald);color:var(--gold-2);font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:12px;line-height:1.4;box-shadow:0 12px 24px -8px rgba(15,61,46,.5)}
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:36px;padding:46px 0 60px}}
+
+  .studio{padding:76px 0 20px}
+  .studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:38px}
+  .preview-panel{display:flex;flex-direction:column;gap:14px;background:radial-gradient(500px 260px at 50% 0%, rgba(200,162,74,.14), transparent 65%), var(--white)}
+  .preview-stage{flex:1;min-height:300px;display:grid;place-items:center;border-radius:16px;background:var(--cream-2);border:1px dashed #d8cbaa;padding:18px}
+  .rug-live{width:100%;max-width:330px;height:auto}
+  .pv-name{font-size:30px;font-weight:800;text-anchor:middle;transition:color .3s}
+  .preview-note{font-size:12.5px;color:var(--muted);text-align:center}
+  .colors{display:flex;gap:10px;flex-wrap:wrap}
+  .color-dot{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;outline:1px solid var(--line);transition:.2s}
+  .color-dot.active{border-color:var(--white);outline:2.5px solid var(--emerald);transform:scale(1.08)}
+  .price-line{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px;background:rgba(200,162,74,.10);border:1px solid rgba(200,162,74,.30);padding:12px 16px;border-radius:12px;font-weight:700;font-size:14.5px}
+  .price-line b{font-size:20px;color:var(--emerald)}
+  @media(max-width:900px){.studio-grid{grid-template-columns:1fr}}
+
+  .b2b{padding:70px 0;background:radial-gradient(700px 340px at 15% 0%, rgba(200,162,74,.12), transparent 60%), var(--emerald);color:var(--cream);margin-top:60px}
+  .b2b-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+  .b2b h2{font-size:clamp(24px,3.4vw,34px);line-height:1.3;color:var(--white)}
+  .b2b h2 em{font-style:normal;color:var(--gold-2)}
+  .b2b p.lead{opacity:.85;margin-top:14px;font-size:15.5px}
+  .b2b-list{list-style:none;margin-top:26px;display:grid;gap:14px}
+  .b2b-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
+  .check{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(232,207,143,.15);color:var(--gold-2);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
+  .quote-form{background:var(--white);color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+  .quote-form h3{font-size:18px;margin-bottom:4px}
+  .quote-form .hint{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+  .upload{border:1.5px dashed #cfc3a6;border-radius:12px;padding:16px;text-align:center;font-size:13px;color:var(--muted);background:var(--cream);cursor:pointer;transition:.2s}
+  .upload:hover{border-color:var(--gold);color:var(--emerald)}
+  .form-ok{display:none;background:#e9f4ee;border:1px solid #bcdccb;color:#1d5c3d;border-radius:12px;padding:14px;font-size:13.5px;font-weight:600;margin-top:12px}
+  @media(max-width:900px){.b2b-grid{grid-template-columns:1fr;gap:32px}}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+  .p-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:.25s}
+  .p-card:hover{transform:translateY(-5px);box-shadow:0 24px 44px -24px rgba(15,61,46,.35);border-color:#d9c99f}
+  .p-card h3{font-size:16px}
+  .p-card p{font-size:13px;color:var(--muted);flex:1}
+  .p-price{font-weight:800;color:var(--emerald);font-size:16px}
+  .p-price small{font-weight:600;color:var(--muted);font-size:11.5px}
+  @media(max-width:960px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.prod-grid{grid-template-columns:1fr}}
+  .section{padding:70px 0}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>🚚 Shipping across Saudi Arabia — 48h inside Makkah</span>
+    <span>10% off your first order with code <b>FIRST10</b></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#0f3d2e"/>
+        <path d="M14 34 L24 12 L34 34" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5 27.5 H29.5" stroke="#e8cf8f" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="24" cy="12" r="2" fill="#c8a24a"/>
+      </svg>
+      <span class="logo-txt"><b>Tiraz</b><span>Custom Embroidery · Makkah</span></span>
+    </a>
+    <nav class="menu">
+      <a href="#studio">Customize</a>
+      <a href="#products">Products</a>
+      <a href="#b2b">For Business</a>
+      <a href="../about.html">Studio</a>
+      <a href="../faq.html">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang-sw" href="../index.html">العربية</a>
+      <a class="btn btn-gold" href="#studio" style="padding:12px 22px">Order with a name</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="tag">✨ A real embroidery workshop in Makkah — sequin & chenille machines</span>
+      <h1 style="margin-top:16px">Your name, <em>embroidered</em><br>from the heart of Makkah</h1>
+      <p class="lead">
+        Not print, not stickers. Real thread on our own machines: prayer rugs, baby gifts, sequin abayas,
+        and hotel-grade branded sets. Send us the name — we stitch it and deliver to your door.
+      </p>
+      <div class="hero-cta">
+        <a href="#studio" class="btn btn-gold">🎨 Preview your name</a>
+        <a href="#b2b" class="btn btn-line">Request a quote</a>
+      </div>
+      <div class="hero-badges">
+        <span><i class="dot"></i> 3–5 working days</span>
+        <span><i class="dot"></i> Cash on delivery available</span>
+        <span><i class="dot"></i> Free design edits</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <svg viewBox="0 0 420 320">
+        <rect width="420" height="320" rx="16" fill="#f3ecdd"/>
+        <rect x="26" y="22" width="368" height="276" rx="10" fill="#0f3d2e"/>
+        <rect x="38" y="34" width="344" height="252" rx="8" fill="none" stroke="#c8a24a" stroke-width="1.6" opacity=".8"/>
+        <rect x="48" y="44" width="324" height="232" rx="6" fill="none" stroke="#c8a24a" stroke-width="1" opacity=".45"/>
+        <path d="M210 88 C 245 88 262 118 262 150 C 262 196 232 226 210 240 C 188 226 158 196 158 150 C 158 118 175 88 210 88 Z" fill="none" stroke="#e8cf8f" stroke-width="2"/>
+        <text x="210" y="175" text-anchor="middle" font-size="32" font-weight="800" fill="#e8cf8f" font-family="Segoe UI, Arial, sans-serif">Sara</text>
+        <path d="M150 262 H270" stroke="#c8a24a" stroke-width="1.2" opacity=".6"/>
+        <text x="210" y="284" text-anchor="middle" font-size="11.5" fill="#c8a24a" opacity=".9">TIRAZ · MAKKAH</text>
+      </svg>
+      <div class="hero-stamp">Real<br>stitching 🧵</div>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">🎨 Customization Studio</span>
+      <h2 class="section-title" style="margin-top:14px">See your name on the product<br>before you pay</h2>
+      <p class="section-sub">Type the name, pick a thread color — your price updates instantly. This is exactly what we stitch.</p>
+    </div>
+
+    <div class="studio-grid">
+      <div class="panel preview-panel">
+        <div class="preview-stage">
+          <svg class="rug-live" viewBox="0 0 360 300">
+            <rect x="18" y="14" width="324" height="272" rx="10" fill="#0f3d2e"/>
+            <rect x="30" y="26" width="300" height="248" rx="8" fill="none" stroke="#c8a24a" stroke-width="1.5" opacity=".75"/>
+            <rect x="40" y="36" width="280" height="228" rx="6" fill="none" stroke="#c8a24a" stroke-width="1" opacity=".4"/>
+            <path d="M180 76 C 214 76 230 104 230 134 C 230 176 202 204 180 218 C 158 204 130 176 130 134 C 130 104 146 76 180 76 Z" fill="none" stroke="#e8cf8f" stroke-width="1.8"/>
+            <text id="pvName" class="pv-name" x="180" y="158" fill="#e8cf8f">Your name</text>
+            <path d="M120 246 H240" stroke="#c8a24a" stroke-width="1.1" opacity=".55"/>
+            <text x="180" y="268" text-anchor="middle" font-size="10.5" fill="#c8a24a" opacity=".85">TIRAZ · MAKKAH</text>
+          </svg>
+        </div>
+        <p class="preview-note">Approximate preview — the real embroidery looks even sharper on the actual piece 🌟</p>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="nameInput">Name to embroider</label>
+          <input id="nameInput" class="input" type="text" maxlength="16" placeholder="e.g. Sara / محمد" oninput="updateName()">
+        </div>
+        <div class="field">
+          <label>Thread color</label>
+          <div class="colors">
+            <span class="color-dot active" data-color="#e8cf8f" style="background:#e8cf8f" onclick="pickColor(this)"></span>
+            <span class="color-dot" data-color="#c9ced6" style="background:#c9ced6" onclick="pickColor(this)"></span>
+            <span class="color-dot" data-color="#2f6f57" style="background:#2f6f57" onclick="pickColor(this)"></span>
+            <span class="color-dot" data-color="#f2ede0" style="background:#f2ede0" onclick="pickColor(this)"></span>
+            <span class="color-dot" data-color="#8c2f39" style="background:#8c2f39" onclick="pickColor(this)"></span>
+            <span class="color-dot" data-color="#22221f" style="background:#22221f" onclick="pickColor(this)"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="prodSelect">Product</label>
+          <select id="prodSelect" class="input" onchange="updateProduct()">
+            <option value="149|Embroidered prayer rug" selected>Embroidered prayer rug — SAR 149</option>
+            <option value="199|Embroidered baby towel set">Embroidered baby towel set — SAR 199</option>
+            <option value="399|Sequin embroidered abaya">Sequin embroidered abaya — SAR 399</option>
+            <option value="249|Gift set: rug + beads + perfume">Gift set: rug + beads + perfume — SAR 249</option>
+            <option value="89|Embroidered tote bag">Embroidered tote bag — SAR 89</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="qtyInput">Quantity</label>
+            <input id="qtyInput" class="input" type="number" min="1" max="99" value="1" oninput="updatePrice()">
+          </div>
+          <div class="field">
+            <label for="citySelect">Delivery city</label>
+            <select id="citySelect" class="input">
+              <option>Makkah</option><option>Jeddah</option><option>Madinah</option>
+              <option>Riyadh</option><option>Dammam / Khobar</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="price-line">
+          <span>Total (embroidery included)</span>
+          <b id="priceOut">SAR 149</b>
+        </div>
+        <button class="btn btn-gold" style="width:100%" onclick="orderWA()">Order via WhatsApp 💬</button>
+        <p class="small-note">Cash on delivery · Mada / Visa / Apple Pay · Free edits before stitching</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">🛍️ Shop</span>
+      <h2 class="section-title" style="margin-top:14px">Best sellers</h2>
+      <p class="section-sub">Every piece made on our machines in Makkah — name embroidery included.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="p-card"><h3>Embroidered prayer rug</h3><p>Premium comfortable fabric, name stitched in gold thread at the heart of the rug.</p><div class="p-price">SAR 149 <small>/ from</small></div></div>
+      <div class="p-card"><h3>Baby towel set</h3><p>3 soft cotton pieces with name & date — the gift that stays for years.</p><div class="p-price">SAR 199 <small>/ from</small></div></div>
+      <div class="p-card"><h3>Sequin abaya</h3><p>Gold sequin embroidery on premium fabric — your design or ours, your size exactly.</p><div class="p-price">SAR 399 <small>/ from</small></div></div>
+      <div class="p-card"><h3>Embroidered tote bag</h3><p>Everyday practical bag with your name or brand — top seller for group orders.</p><div class="p-price">SAR 89 <small>/ from</small></div></div>
+      <div class="p-card"><h3>Complete gift set</h3><p>Prayer rug + beads + perfume in a luxury box with both names — the guest gift.</p><div class="p-price">SAR 249 <small>/ from</small></div></div>
+      <div class="p-card"><h3>Chenille uniform jacket</h3><p>Your school or club logo, raised chenille stitching that lasts for years. Volume pricing.</p><div class="p-price">SAR 189 <small>/ from</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="b2b" id="b2b">
+  <div class="wrap b2b-grid">
+    <div>
+      <span class="tag" style="background:rgba(232,207,143,.12);border-color:rgba(232,207,143,.3);color:var(--gold-2)">🏢 Hotels · Umrah groups · Schools</span>
+      <h2 style="margin-top:16px">Your logo on every piece.<br><em>At wholesale prices.</em></h2>
+      <p class="lead">Two sequin, one chenille and two standard machines — enough capacity for hotels, campaigns and schools. Upload your logo and we'll produce a sample before the full run.</p>
+      <ul class="b2b-list">
+        <li><span class="check">✓</span><span><b>Hotels & hospitality:</b> robes and towels with your logo in every room.</span></li>
+        <li><span class="check">✓</span><span><b>Umrah campaigns:</b> branded bags and gift sets in volume.</span></li>
+        <li><span class="check">✓</span><span><b>Schools & clubs:</b> chenille uniforms and jackets every season.</span></li>
+        <li><span class="check">✓</span><span><b>Cafés & restaurants:</b> embroidered aprons and napkins — practical and elegant.</span></li>
+      </ul>
+    </div>
+    <form class="quote-form" onsubmit="submitQuote(event)">
+      <h3>Request a free quote</h3>
+      <p class="hint">We reply within 24 hours with volume pricing.</p>
+      <div class="field"><label for="qOrg">Company</label><input id="qOrg" class="input" type="text" placeholder="e.g. Al Nakhlah Hotel — Aziziyah" required></div>
+      <div class="field"><label for="qPhone">WhatsApp number</label><input id="qPhone" class="input" type="tel" placeholder="+9665xxxxxxxx" required></div>
+      <div class="field">
+        <label>Upload logo (optional)</label>
+        <div class="upload" onclick="fakeUpload(this)">📎 Click to select logo file (PNG / AI / PDF)</div>
+      </div>
+      <button class="btn btn-dark" type="submit" style="width:100%">Send quote request</button>
+      <div class="form-ok" id="quoteOk">✓ Received! The Tiraz team will contact you within 24 hours.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p style="font-size:13px;opacity:.8;max-width:300px">Tiraz — a real embroidery workshop in Makkah. Standard, sequin and chenille embroidery for individuals and businesses.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#studio">Customize</a></li><li><a href="#products">Products</a></li><li><a href="#b2b">For business</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="../faq.html">FAQ</a></li><li><a href="../faq.html#shipping">Shipping</a></li><li><a href="../faq.html#returns">Returns</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>📍 Aziziyah, Makkah</li><li>📱 <a href="https://wa.me/966500000000">WhatsApp: 966500000000</a></li><li>✉️ hello@tiraz.sa</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Tiraz — All rights reserved</span>
+      <span>CR: ——— · VAT: ———</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966500000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3Zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 0 1 5.4 16C5.4 10.1 10.1 5.4 16 5.4S26.6 10.1 26.6 16 21.9 26.6 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-.9-.8-1.6-1.9-1.7-2.2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7 0 1.6 1.2 3.1 1.3 3.3.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5 0-.2-.2-.2-.5-.4Z"/></svg>
+</a>
+
+<script>
+  var state = { basePrice: 149, productName: 'Embroidered prayer rug' };
+  function updateName(){
+    var v = document.getElementById('nameInput').value.trim();
+    document.getElementById('pvName').textContent = v || 'Your name';
+  }
+  function pickColor(el){
+    document.querySelectorAll('.color-dot').forEach(function(d){ d.classList.remove('active'); });
+    el.classList.add('active');
+    document.getElementById('pvName').setAttribute('fill', el.getAttribute('data-color'));
+  }
+  function updateProduct(){
+    var parts = document.getElementById('prodSelect').value.split('|');
+    state.basePrice = parseInt(parts[0], 10);
+    state.productName = parts[1];
+    updatePrice();
+  }
+  function updatePrice(){
+    var q = parseInt(document.getElementById('qtyInput').value, 10) || 1;
+    document.getElementById('priceOut').textContent = 'SAR ' + (state.basePrice * q).toLocaleString('en-US');
+  }
+  function orderWA(){
+    var name = document.getElementById('nameInput').value.trim();
+    if(!name){ document.getElementById('nameInput').focus(); return; }
+    var q = parseInt(document.getElementById('qtyInput').value, 10) || 1;
+    var msg = 'Hello Tiraz team 🌿\nI would like to order:\n\n• ' + state.productName + ' — Name: ' + name + ' ×' + q + '\n\nTotal: SAR ' + (state.basePrice * q);
+    window.open('https://wa.me/966500000000?text=' + encodeURIComponent(msg), '_blank');
+  }
+  function submitQuote(e){
+    e.preventDefault();
+    document.getElementById('quoteOk').style.display = 'block';
+    e.target.reset();
+  }
+  function fakeUpload(el){
+    el.textContent = '✓ Selected: logo-final.ai';
+    el.style.borderColor = '#c8a24a';
+  }
+  updatePrice();
+</script>
+<script src="../assets/config.js"></script>
+<script src="../assets/db.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
